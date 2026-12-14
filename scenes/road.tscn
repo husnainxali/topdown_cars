@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dg258nfq35w4g"]
+
+[ext_resource type="Texture2D" uid="uid://beteaws0ogpkg" path="res://assets/background-1.png" id="1_mv8x7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_my2y2"]
+size = Vector2(112, 651)
+
+[node name="road" type="Area2D" unique_id=387672812]
+position = Vector2(-26, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=632048291]
+position = Vector2(422, 327)
+texture = ExtResource("1_mv8x7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=273998464]
+position = Vector2(84, 326.5)
+shape = SubResource("RectangleShape2D_my2y2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1733875621]
+position = Vector2(763, 327)
+shape = SubResource("RectangleShape2D_my2y2")

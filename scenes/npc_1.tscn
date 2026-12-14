@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bisypcolk24n8"]
+
+[ext_resource type="Script" uid="uid://beykqc6e1ecvf" path="res://scripts/npc_1.gd" id="1_ttshn"]
+[ext_resource type="Texture2D" uid="uid://dyg37iegkulpw" path="res://assets/bk_cars1.a.png" id="2_ttshn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttshn"]
+size = Vector2(36, 78)
+
+[node name="npc1" type="Area2D" unique_id=1078073415]
+script = ExtResource("1_ttshn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1048872966]
+texture = ExtResource("2_ttshn")
+region_enabled = true
+region_rect = Rect2(243.27765, 12.272736, 62.45807, 105.65534)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1570504725]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_ttshn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
