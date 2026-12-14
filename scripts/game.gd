@@ -1,9 +1,20 @@
 extends Node
-
+var screen_size : Vector2i
+var scroll = 0
+var score
+var scroll_speed :int = 4
 var npc_scene = preload("res://scenes/npc_1.tscn")
-
-
+func _ready() -> void:
+	screen_size = get_window().size
+	
 func _on_timer_timeout() -> void:
 	var npc_1 = npc_scene.instantiate()  
-	npc_1.position = Vector2(randf_range(200,800),-50)
+	npc_1.position = Vector2(randf_range(160,660),-50)
 	add_child(npc_1)
+
+func _process(_delta: float) -> void:
+	scroll += scroll_speed
+	if scroll >= screen_size.y:
+		scroll = 0 
+		
+	$road.position.y = +scroll
