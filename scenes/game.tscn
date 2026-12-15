@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://chk7t55tv8cxe" path="res://scenes/player.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bisypcolk24n8" path="res://scenes/npc_1.tscn" id="3_lnu2h"]
 [ext_resource type="Script" uid="uid://bhctohc1jx4r8" path="res://scripts/spawntimer.gd" id="5_iywne"]
+[ext_resource type="Script" uid="uid://dsl2aduw5vae5" path="res://scripts/score.gd" id="6_p57ef"]
 
 [node name="Game" type="Node" unique_id=597459726]
 script = ExtResource("1_lbhrr")
@@ -23,4 +24,15 @@ autostart = true
 script = ExtResource("5_iywne")
 npc_scene = ExtResource("3_lnu2h")
 
+[node name="coinTimer" type="Timer" parent="." unique_id=1990406466]
+autostart = true
+
+[node name="score" type="Label" parent="." unique_id=2147172325]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "score: 0"
+script = ExtResource("6_p57ef")
+metadata/_edit_use_anchors_ = true
+
 [connection signal="timeout" from="spawnTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="coinTimer" to="." method="_on_coin_timer_timeout"]
