@@ -1,15 +1,9 @@
 extends Area2D
-@onready var timer : Timer = $Timer
 
 func _on_body_entered(body: Node2D) -> void:
 	print ("you died")
 	Engine.time_scale = 0.6
 	body.die()
-	timer.start()
-	
-	
-	
-
-func _on_timer_timeout() -> void:
+	await get_tree().create_timer(1.0).timeout
 	Engine.time_scale = 1 
 	get_tree().reload_current_scene()

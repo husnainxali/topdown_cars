@@ -9,10 +9,10 @@ var is_dead := false
 func die():
 	if is_dead:
 		return
-	is_dead = true
-	velocity.x = 0
 
 func _physics_process(_delta: float) -> void:
+	if is_dead:
+		return
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("ui_left", "ui_right")
