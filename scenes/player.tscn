@@ -7,6 +7,7 @@
 size = Vector2(40, 72)
 
 [node name="player" type="CharacterBody2D" unique_id=861071434]
+motion_mode = 1
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=349160968]

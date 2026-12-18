@@ -1,7 +1,7 @@
 extends Node
 var screen_size : Vector2i
 var scroll = 0
-var scroll_speed :int = 6
+var scroll_speed :int = 4
 var npc_scene = preload("res://scenes/npc_1.tscn")
 var coin_scene = preload("res://scenes/coin.tscn")
 func _ready() -> void:
@@ -18,6 +18,11 @@ func _process(_delta: float) -> void:
 		scroll = 0 
 		
 	$road.position.y = +scroll
+
+func update_score():
+	print("+score")
+	Global.score += 1
+	$score.text = "score: " + str(Global.score)
 
 
 func _on_coin_timer_timeout() -> void:
